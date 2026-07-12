@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat App</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="loginSection" class="panel login-panel active">
+        <div class="login-card">
+          <h1>Welcome to Chat</h1>
+          <form id="loginForm" class="login-form">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" required />
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required />
+
+            <button type="submit">Login</button>
+            <button id="showRegisterButton" type="button" class="secondary-btn">
+              Create Account
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section id="registerSection" class="panel login-panel" hidden>
+        <div class="login-card">
+          <h1>Create Account</h1>
+          <form id="registerForm" class="login-form">
+            <label for="registerUsername">Username</label>
+            <input id="registerUsername" name="registerUsername" type="text" required />
+
+            <label for="registerPassword">Password</label>
+            <input id="registerPassword" name="registerPassword" type="password" required />
+
+            <button type="submit">Register</button>
+            <button id="backToLoginButton" type="button" class="secondary-btn">
+              Back to Login
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section id="chatSection" class="panel chat-panel" hidden>
+        <div class="chat-window">
+          <div class="sidebar">
+            <div class="sidebar-header">
+              <h3>Contacts</h3>
+              <button id="logoutButton" class="logout-btn">Logout</button>
+            </div>
+            <ul id="userList" class="user-list"></ul>
+          </div>
+
+          <div class="main-chat">
+            <div class="chat-header">
+              <div>
+                <span class="label">Chat</span>
+                <h2 id="chatTitle">Select a user</h2>
+              </div>
+            </div>
+
+            <div id="messages" class="messages" aria-live="polite"></div>
+
+            <form id="messageForm" class="message-form">
+              <input
+                id="messageInput"
+                type="text"
+                placeholder="Type a message..."
+                required
+              />
+              <button type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/script.js"></script>
+  </body>
+</html>
